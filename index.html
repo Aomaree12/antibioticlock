@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Antibiotic Lock Calculator & SOP Guide | หน่วยไตเทียม สถาบันบำราศนราดูร</title>
+  <!-- Bootstrap 5.3.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Prompt & Sarabun -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-dark: #0b192c;
+      --navy-mid: #132a46;
+      --mint-primary: #10b981;
+      --mint-light: #d1fae5;
+      --cyan-accent: #06b6d4;
+      --gold-accent: #f59e0b;
+      --pink-heparin: #ec4899;
+      --blue-nss: #0ea5e9;
+      --glass-bg: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(16, 185, 129, 0.25);
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16.5px;
+      background: linear-gradient(135deg, #0b192c 0%, #132a46 48%, #0f3d3e 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      padding-bottom: 2.5rem;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .font-prompt {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Top Header Bar (ไม่ฟิกติดหน้าจอ เลื่อนขึ้นไปตามการสกรอลล์) */
+    .app-navbar {
+      background: rgba(11, 25, 44, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.75rem 1rem;
+      position: relative;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--mint-primary), var(--cyan-accent));
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      flex-shrink: 0;
+    }
+
+    .app-title-text {
+      font-size: 1.08rem;
+    }
+
+    .app-subtitle-text {
+      font-size: 0.82rem;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, #0f2942 0%, #134e4a 100%);
+      color: #fff;
+      padding: 0.75rem 1.15rem;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Master Drug Cards (Home Screen) */
+    .drug-card-btn {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 1.1rem;
+      text-align: left;
+      width: 100%;
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .drug-card-btn:hover, .drug-card-btn:focus {
+      transform: translateY(-4px);
+      border-color: var(--mint-primary);
+      box-shadow: 0 14px 28px rgba(16, 185, 129, 0.35);
+      background: #ffffff;
+    }
+
+    .drug-card-icon {
+      width: 42px;
+      height: 42px;
+      background: #ecfdf5;
+      color: #059669;
+      font-size: 1.3rem;
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .rank-badge.top-rank {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+
+    /* Preset Order Buttons */
+    .preset-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 11px;
+      padding: 0.55rem 0.85rem;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cyan-accent);
+      background: #ecfeff;
+    }
+
+    .preset-btn.active {
+      border-color: var(--mint-primary);
+      background: #ecfdf5;
+      color: #065f46;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Summary Mix Pills */
+    .mix-box {
+      border-radius: 13px;
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease;
+      height: 100%;
+    }
+
+    .mix-box.nss {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .mix-box.drug {
+      background: #fef3c7;
+      border-color: #fbbf24;
+      color: #92400e;
+    }
+
+    .mix-box.heparin {
+      background: #fce7f3;
+      border-color: #f472b6;
+      color: #9d174d;
+    }
+
+    .mix-val {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* 3D Syringe Visualizer */
+    .syringe-stage {
+      background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: 14px;
+      padding: 1rem 0.65rem;
+      border: 1px solid #cbd5e1;
+    }
+
+    .layer-highlight {
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.95));
+      stroke: #0f172a;
+      stroke-width: 2.5px;
+    }
+
+    /* Single Big Audio Button */
+    .big-audio-btn {
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      width: 100%;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .big-audio-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.42);
+      color: #fff;
+    }
+
+    .big-audio-btn.speaking {
+      background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+      animation: pulse-ring 1.6s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* 3D Step Flow Cards */
+    .flow-step-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.9rem;
+      height: 100%;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .flow-step-card.active-step {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .step-num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    /* Golden Rule Banner */
+    .golden-rule-bar {
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+      border-left: 5px solid #d97706;
+      color: #78350f;
+      border-radius: 11px;
+      padding: 0.7rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive Mobile Adjustments (< 768px & < 576px) */
+    @media (max-width: 767.98px) {
+      body {
+        font-size: 15px;
+      }
+
+      .app-navbar {
+        padding: 0.55rem 0.75rem;
+      }
+
+      .brand-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 1.05rem;
+      }
+
+      .app-title-text {
+        font-size: 0.92rem;
+      }
+
+      .app-subtitle-text {
+        font-size: 0.72rem;
+      }
+
+      .nav-action-btn {
+        font-size: 0.76rem !important;
+        padding: 0.3rem 0.65rem !important;
+      }
+
+      .golden-rule-bar {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
+        line-height: 1.4;
+      }
+
+      .golden-rule-bar i {
+        font-size: 1.15rem !important;
+      }
+
+      .section-header {
+        padding: 0.6rem 0.85rem;
+        font-size: 0.92rem;
+      }
+
+      .glass-card {
+        border-radius: 14px;
+      }
+
+      .drug-card-btn {
+        padding: 0.85rem;
+        border-radius: 13px;
+      }
+
+      .drug-card-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+      }
+
+      .rank-badge {
+        top: 8px;
+        right: 8px;
+        font-size: 0.7rem;
+        padding: 0.14rem 0.5rem;
+      }
+
+      .preset-btn {
+        font-size: 0.83rem;
+        padding: 0.48rem 0.7rem;
+      }
+
+      .mix-box {
+        padding: 0.6rem 0.35rem;
+        border-radius: 11px;
+      }
+
+      .mix-val {
+        font-size: 1.2rem;
+      }
+
+      .mix-box .small {
+        font-size: 0.74rem;
+      }
+
+      .syringe-stage {
+        padding: 0.65rem 0.4rem;
+      }
+
+      #syringe3dSvg {
+        max-height: 165px !important;
+      }
+
+      .big-audio-btn {
+        font-size: 0.95rem;
+        padding: 0.8rem 1rem;
+        border-radius: 13px;
+        gap: 0.55rem;
+      }
+
+      #audioBtnIcon {
+        font-size: 1.35rem !important;
+      }
+
+      .flow-step-card {
+        padding: 0.75rem;
+      }
+
+      .step-num-circle {
+        width: 26px;
+        height: 26px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar (เลื่อนขึ้นตามหน้าจอ ไม่ฟิกบัง) -->
+  <nav class="app-navbar">
+    <div class="container-lg d-flex align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 min-w-0" style="cursor:pointer;" onclick="goHome()">
+        <div class="brand-badge">
+          <i class="bi bi-capsule-pill"></i>
+        </div>
+        <div class="text-truncate">
+          <div class="text-white font-prompt fw-bold lh-sm app-title-text text-truncate">
+            Smart Antibiotic Lock Guide
+          </div>
+          <div class="text-info lh-sm app-subtitle-text text-truncate">หน่วยไตเทียม สถาบันบำราศนราดูร</div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
+        <button class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 font-prompt nav-action-btn" data-bs-toggle="modal" data-bs-target="#checklistModal">
+          <i class="bi bi-check2-square me-1"></i>เช็กลิสต์
+          <span class="badge bg-warning text-dark ms-1" id="chkCountBadge">0/5</span>
+        </button>
+        <button id="navBackBtn" class="btn btn-success btn-sm rounded-pill px-3 py-2 font-prompt nav-action-btn d-none" onclick="goHome()">
+          <i class="bi bi-grid-fill me-1"></i>เลือกยา
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-lg mt-2 mt-md-3">
+
+    <!-- Golden Rule Alert -->
+    <div class="golden-rule-bar mb-3 d-flex align-items-center gap-2 shadow-sm">
+      <i class="bi bi-exclamation-triangle-fill fs-4 text-warning flex-shrink-0"></i>
+      <div>
+        กฎเหล็กป้องกันยาตกตะกอน: ดูด <span class="text-primary text-decoration-underline">1. 0.9% NSS</span> &rarr; <span class="text-dark text-decoration-underline">2. ยาปฏิชีวนะ</span> &rarr; <span class="text-danger text-decoration-underline">3. Heparin</span> ตามลำดับเสมอ และกลิ้งเบาๆ ห้ามเขย่าแรง!
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: MASTER VIEW (หน้าแรก เลือกการ์ดยาเรียงตามความถี่)
+         ========================================================= -->
+    <div id="masterView">
+      <div class="text-white mb-2 mb-md-3">
+        <h1 class="h5 h4-md font-prompt fw-bold mb-1">
+          <i class="bi bi-hand-index-thumb text-info me-1 me-md-2"></i>เลือกยาปฏิชีวนะสำหรับทำ Catheter Lock
+        </h1>
+        <p class="text-light opacity-75 small mb-0">เรียงตามลำดับความถี่ที่แพทย์สั่งใช้จริงในหน่วยไตเทียม</p>
+      </div>
+
+      <div class="row g-2 g-md-3" id="drugGridContainer">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: DETAIL VIEW (เรียง 5 ส่วนหลักตามลำดับ)
+         ========================================================= -->
+    <div id="detailView" class="d-none">
+
+      <!-- Top Breadcrumb / Back Bar -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 mb-md-3">
+        <button class="btn btn-light btn-sm rounded-pill px-3 py-2 font-prompt fw-semibold shadow-sm" onclick="goHome()">
+          <i class="bi bi-arrow-left-circle-fill text-success me-1"></i> กลับไปหน้าเลือกยา
+        </button>
+        <div class="text-white font-prompt fw-bold fs-6 fs-md-5" id="detailDrugTitle">
+          <!-- Drug Name -->
+        </div>
+      </div>
+
+      <!-- -------------------------------------------------------
+           ส่วนที่ 1: ปรับปริมาตรคำนวณเอง ตามแพทย์สั่ง (Order Calculator)
+           ------------------------------------------------------- -->
+      <div class="glass-card mb-3 mb-md-4">
+        <div class="section-header">
+          <span><i class="bi bi-calculator-fill text-info me-1 me-md-2"></i>1. ปรับปริมาตรคำนวณเอง ตามแพทย์สั่ง</span>
+          <span class="badge bg-info text-dark" id="stockBadge">Stock: 50 mg/mL</span>
+        </div>
+        <div class="p-2 p-sm-3 p-md-4">
+
+          <!-- Preset Order Buttons -->
+          <div class="mb-3">
+            <label class="form-label font-prompt fw-semibold text-secondary small mb-2">
+              <i class="bi bi-lightning-charge-fill text-warning me-1"></i>เลือกสูตรตาม Order แพทย์ (กดเลือกได้ทันที):
+            </label>
+            <div class="row g-2" id="presetButtonsContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Custom Numeric Inputs -->
+          <div class="row g-2 g-md-3 bg-light p-2 p-sm-3 rounded-4 border mb-3">
+            <div class="col-12 col-sm-4">
+              <label class="form-label font-prompt fw-semibold small mb-1">ความเข้มข้นเป้าหมาย (mg/mL)</label>
+              <div class="input-group">
+                <input type="number" step="0.1" min="0.1" class="form-control fw-bold text-primary" id="inputTargetConc" oninput="recalculate()" />
+                <span class="input-group-text small">mg/mL</span>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4">
+              <label class="form-label font-prompt fw-semibold small mb-1">ปริมาตรรวม (Total)</label>
+              <div class="input-group">
+                <input type="number" step="0.5" min="1" max="20" class="form-control fw-bold" id="inputTotalVol" oninput="recalculate()" />
+                <span class="input-group-text small">mL</span>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4">
+              <label class="form-label font-prompt fw-semibold small mb-1">Heparin (5,000 u/mL)</label>
+              <div class="input-group">
+                <input type="number" step="0.5" min="0" max="10" class="form-control fw-bold text-danger" id="inputHepVol" oninput="recalculate()" />
+                <span class="input-group-text small">mL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- High Alert / Warning Box -->
+          <div id="calcAlertBox" class="alert alert-danger d-none fw-semibold mb-3 rounded-3" role="alert"></div>
+
+          <!-- 3-Part Mix Result Boxes -->
+          <div class="row g-2 g-md-3 mb-3">
+            <div class="col-4">
+              <div class="mix-box nss">
+                <div class="small fw-bold">1. 0.9% NSS</div>
+                <div class="mix-val" id="resNssVol">3.50</div>
+                <div class="small fw-semibold">mL (ดูดก่อน)</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mix-box drug">
+                <div class="small fw-bold">2. ยาปฏิชีวนะ</div>
+                <div class="mix-val" id="resDrugVol">0.50</div>
+                <div class="small fw-semibold" id="resDrugMg">mL (25 mg)</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mix-box heparin">
+                <div class="small fw-bold">3. Heparin</div>
+                <div class="mix-val" id="resHepVol">1.00</div>
+                <div class="small fw-semibold" id="resHepConc">mL (1,000 u/mL)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Priming Volume Split Helper -->
+          <div class="bg-white border rounded-4 p-3">
+            <div class="font-prompt fw-semibold text-dark mb-2">
+              <i class="bi bi-bezier2 text-success me-1"></i>คำนวณปริมาตรดูดแยก Lock ตามปีกสาย (Priming Volume + Dead space 0.1 mL)
+            </div>
+            <div class="row g-2 align-items-center">
+              <div class="col-6 col-md-3">
+                <label class="small text-danger fw-bold mb-1">สายแดง Arterial (mL)</label>
+                <input type="number" step="0.1" value="1.8" class="form-control" id="primeArt" oninput="updatePriming()" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="small text-primary fw-bold mb-1">สายน้ำเงิน Venous (mL)</label>
+                <input type="number" step="0.1" value="1.9" class="form-control" id="primeVen" oninput="updatePriming()" />
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-2 px-3 rounded-3 bg-light border d-flex justify-content-around text-center">
+                  <div>
+                    <div class="small text-muted">ดูดสายแดง</div>
+                    <div class="fw-bold text-danger fs-6 fs-md-5" id="outArtVol">1.9 mL</div>
+                  </div>
+                  <div class="border-end"></div>
+                  <div>
+                    <div class="small text-muted">ดูดสายน้ำเงิน</div>
+                    <div class="fw-bold text-primary fs-6 fs-md-5" id="outVenVol">2.0 mL</div>
+                  </div>
+                  <div class="border-end"></div>
+                  <div>
+                    <div class="small text-muted">ใช้รวม 2 ข้าง</div>
+                    <div class="fw-bold text-success fs-6 fs-md-5" id="outTotalPrime">3.9 mL</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- -------------------------------------------------------
+           ส่วนที่ 2: ภาพจำลองไซริงค์ 3 มิติแยกสีตามลำดับการดูดยา
+           ------------------------------------------------------- -->
+      <div class="glass-card mb-3 mb-md-4">
+        <div class="section-header">
+          <span><i class="bi bi-eyedropper text-warning me-1 me-md-2"></i>2. ภาพจำลองไซริงค์ 3 มิติแยกสี</span>
+          <span class="badge bg-light text-dark" id="syringeTotalBadge">รวม 5.0 mL</span>
+        </div>
+        <div class="p-2 p-sm-3 p-md-4">
+          <div class="syringe-stage text-center">
+            <svg id="syringe3dSvg" viewBox="0 0 760 215" class="w-100" style="max-height: 210px;">
+              <defs>
+                <!-- 3D Glass Barrel Gradient -->
+                <linearGradient id="glassBarrel" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                  <stop offset="25%" stop-color="#e2e8f0" stop-opacity="0.35" />
+                  <stop offset="75%" stop-color="#cbd5e1" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.75" />
+                </linearGradient>
+                <!-- Layer 1: NSS Blue -->
+                <linearGradient id="gradNss" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#7dd3fc" />
+                  <stop offset="50%" stop-color="#0ea5e9" />
+                  <stop offset="100%" stop-color="#0369a1" />
+                </linearGradient>
+                <!-- Layer 2: Antibiotic Gold -->
+                <linearGradient id="gradDrug" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+                <!-- Layer 3: Heparin Pink -->
+                <linearGradient id="gradHep" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f9a8d4" />
+                  <stop offset="50%" stop-color="#ec4899" />
+                  <stop offset="100%" stop-color="#9d174d" />
+                </linearGradient>
+                <!-- Plunger Metallic -->
+                <linearGradient id="plungerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f1f5f9" />
+                  <stop offset="50%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+              </defs>
+
+              <!-- Syringe Needle Tip (Left) -->
+              <rect x="25" y="96" width="42" height="18" rx="4" fill="#94a3b8" />
+              <rect x="67" y="88" width="26" height="34" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+
+              <!-- Liquid Layers inside Barrel (x starts at 95, total width 430) -->
+              <rect id="svgLayerNss" x="95" y="62" width="250" height="86" fill="url(#gradNss)" rx="2" />
+              <rect id="svgLayerDrug" x="345" y="62" width="70" height="86" fill="url(#gradDrug)" />
+              <rect id="svgLayerHep" x="415" y="62" width="110" height="86" fill="url(#gradHep)" />
+
+              <!-- Rubber Stopper & Plunger (Right) -->
+              <rect id="svgStopper" x="525" y="61" width="22" height="88" rx="4" fill="#1e293b" />
+              <rect id="svgPlungerRod" x="547" y="88" width="165" height="34" fill="url(#plungerGrad)" stroke="#64748b" />
+              <rect id="svgPlungerEnd" x="712" y="56" width="18" height="98" rx="6" fill="#334155" />
+
+              <!-- 3D Glass Barrel Overlay + Graduation Ticks -->
+              <rect x="93" y="58" width="460" height="94" rx="8" fill="url(#glassBarrel)" stroke="#475569" stroke-width="2.5" />
+              <rect x="550" y="42" width="14" height="126" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+
+              <!-- Tick Marks -->
+              <g stroke="#1e293b" stroke-width="2" opacity="0.65">
+                <line x1="138" y1="58" x2="138" y2="76" />
+                <line x1="181" y1="58" x2="181" y2="82" />
+                <line x1="224" y1="58" x2="224" y2="76" />
+                <line x1="267" y1="58" x2="267" y2="82" />
+                <line x1="310" y1="58" x2="310" y2="76" />
+                <line x1="353" y1="58" x2="353" y2="82" />
+                <line x1="396" y1="58" x2="396" y2="76" />
+                <line x1="439" y1="58" x2="439" y2="82" />
+                <line x1="482" y1="58" x2="482" y2="76" />
+                <line x1="525" y1="58" x2="525" y2="82" />
+              </g>
+
+              <!-- Dynamic Labels Below Barrel -->
+              <g font-family="Prompt, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+                <text id="svgLabelNss" x="220" y="182" fill="#0369a1">1. NSS 3.5 mL</text>
+                <text id="svgLabelDrug" x="380" y="204" fill="#b45309">2. ยา 0.5 mL</text>
+                <text id="svgLabelHep" x="470" y="182" fill="#9d174d">3. Heparin 1.0 mL</text>
+              </g>
+            </svg>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-2 small fw-semibold">
+              <span><span class="badge" style="background:#0ea5e9;">&nbsp;&nbsp;</span> ลำดับ 1: 0.9% NSS (รองพื้น)</span>
+              <span><span class="badge" style="background:#f59e0b;">&nbsp;&nbsp;</span> ลำดับ 2: ยาปฏิชีวนะ</span>
+              <span><span class="badge" style="background:#ec4899;">&nbsp;&nbsp;</span> ลำดับ 3: Heparin (ปิดท้าย)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -------------------------------------------------------
+           ส่วนที่ 3: ปุ่มฟังเสียงขนาดใหญ่ปุ่มเดียว (กดฟัง / หยุด / ฟังซ้ำ)
+           ------------------------------------------------------- -->
+      <div class="mb-3 mb-md-4">
+        <button id="singleAudioBtn" class="big-audio-btn" onclick="toggleAudioGuide()">
+          <i class="bi bi-volume-up-fill fs-3" id="audioBtnIcon"></i>
+          <span id="audioBtnText">กดฟังเสียงอธิบายวิธีผสมและข้อควรระวัง (ต่อเนื่อง)</span>
+        </button>
+      </div>
+
+      <!-- -------------------------------------------------------
+           ส่วนที่ 4: ทริก & ข้อควรระวังเฉพาะของยา
+           ------------------------------------------------------- -->
+      <div class="glass-card mb-3 mb-md-4">
+        <div class="section-header">
+          <span><i class="bi bi-shield-exclamation text-warning me-1 me-md-2"></i><span id="precautionHeaderTitle">ทริก & ข้อควรระวังเฉพาะของยา</span></span>
+        </div>
+        <div class="p-2 p-sm-3 p-md-4">
+          <div class="p-2 p-sm-3 rounded-4 mb-2 mb-md-3" style="background:#f0fdf4; border-left: 4px solid #10b981;">
+            <div class="font-prompt fw-bold text-success mb-1">
+              <i class="bi bi-droplet-half me-1"></i>วิธีละลายยาตั้งต้น (Stock Preparation)
+            </div>
+            <div id="detailStockText" class="fw-semibold text-dark"></div>
+          </div>
+
+          <div class="p-2 p-sm-3 rounded-4 mb-2 mb-md-3" style="background:#eff6ff; border-left: 4px solid #3b82f6;">
+            <div class="font-prompt fw-bold text-primary mb-1">
+              <i class="bi bi-lightbulb-fill me-1"></i>ทริกการผสมหน้างานให้ใส ไม่ตกตะกอน
+            </div>
+            <div id="detailTrickText" class="text-dark"></div>
+          </div>
+
+          <div class="p-2 p-sm-3 rounded-4" style="background:#fef2f2; border-left: 4px solid #ef4444;">
+            <div class="font-prompt fw-bold text-danger mb-1">
+              <i class="bi bi-exclamation-octagon-fill me-1"></i>ข้อควรระวังสำคัญ (Precautions)
+            </div>
+            <div id="detailWarningText" class="text-dark"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -------------------------------------------------------
+           ส่วนที่ 5: ภาพ Flow 3 มิติขั้นตอนการผสม & แยกสีในไซริงค์
+           ------------------------------------------------------- -->
+      <div class="glass-card mb-3 mb-md-4">
+        <div class="section-header">
+          <span><i class="bi bi-diagram-3-fill text-info me-1 me-md-2"></i>ภาพ Flow 3 มิติขั้นตอนการผสม</span>
+        </div>
+        <div class="p-2 p-sm-3 p-md-4">
+          <div class="row g-2 g-md-3">
+            <!-- Step 1 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="flow-step-card" id="flowCard1">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="step-num-circle" style="background:#0f766e;">1</span>
+                  <span class="font-prompt fw-bold text-dark">เตรียมขวด Stock</span>
+                </div>
+                <div class="text-center my-2">
+                  <svg viewBox="0 0 120 90" width="110" height="82">
+                    <rect x="42" y="10" width="36" height="12" rx="3" fill="#0d9488" />
+                    <rect x="34" y="22" width="52" height="58" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5" />
+                    <rect x="37" y="44" width="46" height="33" rx="5" fill="#5eead4" />
+                    <text x="60" y="64" font-size="11" font-weight="bold" text-anchor="middle" fill="#134e4a" id="flowStockLabel">50 mg/mL</text>
+                  </svg>
+                </div>
+                <p class="small mb-0 text-secondary" id="flowStep1Desc"></p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="flow-step-card" id="flowCard2">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="step-num-circle" style="background:#0ea5e9;">2</span>
+                  <span class="font-prompt fw-bold text-primary">ดูด 0.9% NSS ก่อน</span>
+                </div>
+                <div class="text-center my-2">
+                  <svg viewBox="0 0 120 90" width="110" height="82">
+                    <rect x="20" y="32" width="75" height="28" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+                    <rect x="22" y="34" width="46" height="24" fill="#0ea5e9" />
+                    <rect x="95" y="40" width="20" height="12" fill="#94a3b8" />
+                    <text x="58" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#0369a1" id="flowNssLabel">NSS 3.5 mL</text>
+                  </svg>
+                </div>
+                <p class="small mb-0 text-secondary">ดูด <strong>0.9% NSS</strong> เข้ากระบอกเป็นตัวแรกรองพื้นเพื่อลดความเข้มข้น</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="flow-step-card" id="flowCard3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="step-num-circle" style="background:#f59e0b;">3</span>
+                  <span class="font-prompt fw-bold text-warning-emphasis">ดูดยาปฏิชีวนะ</span>
+                </div>
+                <div class="text-center my-2">
+                  <svg viewBox="0 0 120 90" width="110" height="82">
+                    <rect x="20" y="32" width="75" height="28" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+                    <rect x="22" y="34" width="40" height="24" fill="#0ea5e9" />
+                    <rect x="62" y="34" width="16" height="24" fill="#f59e0b" />
+                    <rect x="95" y="40" width="20" height="12" fill="#94a3b8" />
+                    <text x="58" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309" id="flowDrugLabel">ยา 0.5 mL</text>
+                  </svg>
+                </div>
+                <p class="small mb-0 text-secondary">ดูดยาปฏิชีวนะตามลงไป แล้ว<strong>กลิ้งเบาๆ</strong> ให้เจือจางเข้ากับ NSS</p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="flow-step-card" id="flowCard4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="step-num-circle" style="background:#ec4899;">4</span>
+                  <span class="font-prompt fw-bold text-danger">ปิดท้าย Heparin</span>
+                </div>
+                <div class="text-center my-2">
+                  <svg viewBox="0 0 120 90" width="110" height="82">
+                    <rect x="20" y="32" width="75" height="28" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+                    <rect x="22" y="34" width="36" height="24" fill="#0ea5e9" />
+                    <rect x="58" y="34" width="14" height="24" fill="#f59e0b" />
+                    <rect x="72" y="34" width="21" height="24" fill="#ec4899" />
+                    <rect x="95" y="40" width="20" height="12" fill="#94a3b8" />
+                    <text x="58" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#9d174d" id="flowHepLabel">Heparin 1.0 mL</text>
+                  </svg>
+                </div>
+                <p class="small mb-0 text-secondary">ดูด <strong>Heparin</strong> ปิดท้าย กลิ้งเบาๆ และส่องดูความใสก่อนฉีด Lock</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- End Detail View -->
+
+  </div><!-- End Container -->
+
+  <!-- Safety Checklist Modal -->
+  <div class="modal fade" id="checklistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header text-white" style="background: linear-gradient(90deg, #0b192c, #0f766e);">
+          <h5 class="modal-title font-prompt fw-bold">
+            <i class="bi bi-check2-circle me-2"></i>Safety Checklist 5 ข้อก่อน-หลัง Lock สาย
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="chk1" onchange="updateChecklistBadge()" />
+            <label class="form-check-label fw-semibold" for="chk1">
+              1. ลำดับผสมถูกต้อง: 0.9% NSS &rarr; ยาปฏิชีวนะ &rarr; Heparin (กลิ้งเบาๆ ห้ามเขย่า)
+            </label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="chk2" onchange="updateChecklistBadge()" />
+            <label class="form-check-label fw-semibold" for="chk2">
+              2. ส่องไฟตรวจความใสแล้ว: ไม่มีฝ้าขาว ไม่มีตะกอน หรือผลึกแขวนลอย
+            </label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="chk3" onchange="updateChecklistBadge()" />
+            <label class="form-check-label fw-semibold" for="chk3">
+              3. ปริมาตรตรงตามปีกสาย (Arterial / Venous) ไม่ Overfill เกินขนาด
+            </label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="chk4" onchange="updateChecklistBadge()" />
+            <label class="form-check-label fw-semibold" for="chk4">
+              4. ติดป้ายระบุชนิดยา ความเข้มข้น และเวลาที่ Lock ไว้ที่สาย (แช่ 24–48 ชม.)
+            </label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="chk5" onchange="updateChecklistBadge()" />
+            <label class="form-check-label fw-semibold text-danger" for="chk5">
+              5. รอบฟอกถัดไป: ต้องดูดยาทิ้ง (Aspire & Discard) 3–5 mL ห้าม Flush เข้าตัวผู้ป่วย!
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="resetChecklist()">ล้างติ๊กถูก</button>
+          <button type="button" class="btn btn-success rounded-pill px-4" data-bs-dismiss="modal">เสร็จสิ้น</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. DRUG DATABASE (เรียงตามความถี่ที่แพทย์สั่งใช้จริง)
+    // =========================================================================
+    const DRUGS = [
+      {
+        id: 'vanco_1g',
+        rank: 1,
+        name: 'Vancomycin 1 g (1,000 mg)',
+        shortName: 'Vancomycin 1 g',
+        badgeText: 'ใช้บ่อยอันดับ 1',
+        vialText: 'ขวดผงยา 1,000 mg',
+        stockConc: 50,
+        stockInstruction: 'ละลายผงยา Vancomycin 1 g ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 20 mL เขย่าจนใสจะได้ Stock ความเข้มข้น 50 mg/mL',
+        defaultTargetConc: 5,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 5,
+        maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตร 5 mL: Vanco 5 mg/mL + Heparin 1 mL', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตร 10 mL: Vanco 5 mg/mL + Heparin 2 mL', conc: 5, total: 10, hep: 2 },
+          { label: 'สูตรเจือจาง 5 mL: Vanco 2.5 mg/mL + Hep 0.5 mL', conc: 2.5, total: 5, hep: 0.5 }
+        ],
+        trick: 'ต้องดูด 0.9% NSS รองพื้นเป็นตัวแรกเสมอ แล้วตามด้วย Vancomycin กลิ้งเบาๆ ให้เจือจางก่อนจึงเติม Heparin ปิดท้าย เพื่อป้องกันการตกตะกอนขาวขุ่น',
+        warning: 'ห้ามใช้ Heparin 5,000 u/mL ผสมตรงกับ Vancomycin โดยไม่เจือจาง และความเข้มข้นสุดท้ายของ Heparin ไม่ควรเกิน 2,500 units/mL หากพบฝ้าขาวหรือตะกอนห้ามฉีดเด็ดขาด'
+      },
+      {
+        id: 'vanco_500',
+        rank: 2,
+        name: 'Vancomycin 500 mg',
+        shortName: 'Vancomycin 500 mg',
+        badgeText: 'ใช้บ่อยอันดับ 2',
+        vialText: 'ขวดผงยา 500 mg',
+        stockConc: 50,
+        stockInstruction: 'ละลายผงยา Vancomycin 500 mg ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 10 mL เขย่าจนใสจะได้ Stock ความเข้มข้น 50 mg/mL',
+        defaultTargetConc: 5,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 5,
+        maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตร 5 mL: Vanco 5 mg/mL + Heparin 1 mL', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตร 10 mL: Vanco 5 mg/mL + Heparin 2 mL', conc: 5, total: 10, hep: 2 }
+        ],
+        trick: 'เรียงลำดับ NSS -> Vancomycin -> Heparin เสมอ กลิ้งกระบอกยาช้าๆ ห้ามเขย่าแรง ยาที่เหลือในขวด Stock ติดป้ายวันเวลาแช่ตู้เย็น 2-8°C',
+        warning: 'ส่องไฟตรวจความใสก่อนฉีดทุกครั้ง และรอบฟอกเลือดถัดไปต้องดูดยาทิ้ง 3-5 mL ห้าม Flush ยาเข้าตัวผู้ป่วยโดยตรง'
+      },
+      {
+        id: 'ceftazidime',
+        rank: 3,
+        name: 'Ceftazidime 1 g',
+        shortName: 'Ceftazidime 1 g',
+        badgeText: 'เชื้อกรัมลบหลัก',
+        vialText: 'ขวดผงยา 1,000 mg',
+        stockConc: 100,
+        stockInstruction: 'ละลายผงยา Ceftazidime 1 g ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 10 mL จะได้ Stock ความเข้มข้น 100 mg/mL',
+        defaultTargetConc: 5,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 10,
+        maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 5 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตรเข้มข้น 10 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 10, total: 5, hep: 1 }
+        ],
+        trick: 'ขณะละลายผงยา Ceftazidime จะเกิดฟองก๊าซคาร์บอนไดออกไซด์เล็กน้อย ให้ตั้งทิ้งไว้สักครู่และไล่ฟองอากาศออกให้หมดก่อนดูดมาผสม',
+        warning: 'เข้ากันได้ดีกับ Heparin 1,000-2,500 u/mL แต่ไม่ควรผสมทิ้งไว้ที่อุณหภูมิห้องนานเกิน 24 ชั่วโมง ควรผสมใหม่ก่อนใช้งาน'
+      },
+      {
+        id: 'amikacin',
+        rank: 4,
+        name: 'Amikacin (500 mg / 2 mL)',
+        shortName: 'Amikacin 500 mg',
+        badgeText: 'มี High Alert Order',
+        vialText: 'ยาน้ำพร้อมใช้ 250 mg/mL',
+        stockConc: 250,
+        stockInstruction: 'ยาน้ำพร้อมใช้ความเข้มข้นสูง 250 mg/mL (500 mg/2 mL) สามารถดูดจากขวดมาเจือจางกับ NSS ได้โดยตรงโดยไม่ต้องละลายผง',
+        defaultTargetConc: 2,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 5,
+        maxSafeHepConc: 5000,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 2 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 2, total: 5, hep: 1 },
+          { label: 'สูตร 5 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 5, total: 5, hep: 1 },
+          { label: 'ออเดอร์พิเศษ: Amikacin 100 mg + Heparin 4 mL (รวม 4.4 mL)', conc: 22.73, total: 4.4, hep: 4 }
+        ],
+        trick: 'เนื่องจากยาตั้งต้นเข้มข้นสูงมาก (250 mg/mL) การใช้สูตร 2 mg/mL ใน 5 mL จะใช้ยาเพียง 0.04 mL แนะนำใช้ Syringe 1 mL (Tuberculin) ดูดยาเพื่อให้ได้ปริมาตรแม่นยำ',
+        warning: 'ระวังพิษต่อหูชั้นใน (Ototoxicity) หากใช้ความเข้มข้นสูงเกิน 5 mg/mL และยารั่วเข้ากระแสเลือด กรณีออเดอร์ 100 mg + Heparin 4 mL ต้อง Double-check กับแพทย์และห้าม Overfill เด็ดขาด'
+      },
+      {
+        id: 'gentamicin',
+        rank: 5,
+        name: 'Gentamicin (80 mg / 2 mL)',
+        shortName: 'Gentamicin 80 mg',
+        badgeText: 'Aminoglycoside',
+        vialText: 'ยาน้ำพร้อมใช้ 40 mg/mL',
+        stockConc: 40,
+        stockInstruction: 'ยาน้ำพร้อมใช้ความเข้มข้น 40 mg/mL (80 mg/2 mL) ดูดใช้งานได้ทันทีโดยไม่ต้องละลายผงยา',
+        defaultTargetConc: 2,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 5,
+        maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 2 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 2, total: 5, hep: 1 },
+          { label: 'สูตรต่ำ 1 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 1, total: 5, hep: 1 }
+        ],
+        trick: 'ดูด 0.9% NSS 3.75 mL รองพื้นก่อน แล้วใช้ Syringe 1 mL ดูด Gentamicin 0.25 mL ตามด้วย Heparin 1 mL จะได้ความเข้มข้น 2 mg/mL พอดี',
+        warning: 'ห้ามใช้ความเข้มข้นสูงเกิน 2-5 mg/mL เพราะเสี่ยงเกิดพิษต่อประสาทหูและการทรงตัว (Ototoxicity) อย่างถาวรหากยาล้นเข้าสู่กระแสเลือด'
+      },
+      {
+        id: 'cefazolin',
+        rank: 6,
+        name: 'Cefazolin 1 g',
+        shortName: 'Cefazolin 1 g',
+        badgeText: 'เชื้อกรัมบวก (MSSA)',
+        vialText: 'ขวดผงยา 1,000 mg',
+        stockConc: 100,
+        stockInstruction: 'ละลายผงยา Cefazolin 1 g ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 10 mL เขย่าจนใสจะได้ Stock ความเข้มข้น 100 mg/mL',
+        defaultTargetConc: 5,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 10,
+        maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 5 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตรเข้มข้น 10 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 10, total: 5, hep: 1 }
+        ],
+        trick: 'ละลายผงยาให้ใสสนิทก่อนดูดมาผสมกับ NSS และ Heparin สามารถใช้ร่วมกับ Gentamicin ในกรณีทำ Combination Lock ได้ตามแผนการรักษา',
+        warning: 'ตรวจสอบประวัติแพ้ยากลุ่ม Penicillin / Cephalosporin ของผู้ป่วยก่อนเตรียมยาทุกครั้ง'
+      },
+      {
+        id: 'ciprofloxacin',
+        rank: 7,
+        name: 'Ciprofloxacin (200 mg / 100 mL)',
+        shortName: 'Ciprofloxacin IV',
+        badgeText: 'ระวังตกตะกอนสูง',
+        vialText: 'ขวดสารละลายพร้อมใช้ 2 mg/mL',
+        stockConc: 2,
+        stockInstruction: 'ใช้สารละลายจากขวด IV Infusion พร้อมใช้ (ความเข้มข้น 2 mg/mL) โดยดูดผ่านเทคนิคปลอดเชื้อ',
+        defaultTargetConc: 0.2,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 0.2,
+        maxSafeHepConc: 1000,
+        presets: [
+          { label: 'สูตรมาตรฐานปลอดภัย: 0.2 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 0.2, total: 5, hep: 1 }
+        ],
+        trick: 'ต้องเจือจางให้เหลือความเข้มข้นไม่เกิน 0.2 mg/mL และใส่ NSS รองพื้นก่อนเสมอ มิฉะนั้นจะทำปฏิกิริยากับ Heparin ทันที',
+        warning: 'เข้ากันไม่ได้กับ Heparin ที่ความเข้มข้นสูง ห้ามเพิ่มความเข้มข้น Ciprofloxacin เกิน 0.2 mg/mL และห้ามแช่เย็นสารละลายที่ผสมแล้วเพราะจะตกผลึก'
+      },
+      {
+        id: 'ampicillin',
+        rank: 8,
+        name: 'Ampicillin 1 g',
+        shortName: 'Ampicillin 1 g',
+        badgeText: 'ความคงตัวสั้น',
+        vialText: 'ขวดผงยา 1,000 mg',
+        stockConc: 100,
+        stockInstruction: 'ละลายผงยา Ampicillin 1 g ด้วย Sterile Water (SWFI) ปริมาตร 10 mL จะได้ Stock ความเข้มข้น 100 mg/mL',
+        defaultTargetConc: 10,
+        defaultTotalVol: 5,
+        defaultHepVol: 1,
+        maxSafeConc: 10,
+        maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 10 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 10, total: 5, hep: 1 }
+        ],
+        trick: 'ควรใช้ Sterile Water ละลายผงยาตั้งต้นและผสมทันทีก่อนปิดแผลสายฟอกเลือด เพื่อให้ได้ประสิทธิภาพสูงสุด',
+        warning: 'ความคงตัวสั้นมาก (ประมาณ 8-24 ชั่วโมง) ห้ามเก็บ Stock ที่ละลายแล้วไว้ใช้ข้ามวัน ต้องผสมใหม่สดทุกครั้ง'
+      }
+    ];
+
+    let currentDrug = null;
+    let isSpeaking = false;
+
+    // =========================================================================
+    // 2. INITIALIZE MASTER VIEW
+    // =========================================================================
+    function renderMasterCards() {
+      const container = document.getElementById('drugGridContainer');
+      container.innerHTML = DRUGS.map(d => {
+        const isTop = d.rank <= 3;
+        return `
+          <div class="col-6 col-md-4 col-lg-3">
+            <button class="drug-card-btn" onclick="selectDrug('${d.id}')">
+              <span class="rank-badge ${isTop ? 'top-rank' : ''}">#${d.rank} ${d.badgeText}</span>
+              <div class="mt-3 pt-1">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-2 drug-card-icon">
+                  <i class="bi bi-capsule"></i>
+                </div>
+                <h2 class="h6 font-prompt fw-bold text-dark mb-1">${d.shortName}</h2>
+                <div class="small text-muted mb-2" style="font-size:0.78rem;">${d.vialText}</div>
+              </div>
+              <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-semibold text-success" style="font-size:0.8rem;">
+                <span>เป้าหมาย: ${d.defaultTargetConc} mg/mL</span>
+                <i class="bi bi-arrow-right-circle-fill fs-6"></i>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION (MASTER <-> DETAIL)
+    // =========================================================================
+    function selectDrug(drugId) {
+      stopAudio();
+      currentDrug = DRUGS.find(x => x.id === drugId);
+      if (!currentDrug) return;
+
+      document.getElementById('masterView').classList.add('d-none');
+      document.getElementById('detailView').classList.remove('d-none');
+      document.getElementById('navBackBtn').classList.remove('d-none');
+
+      // Populate Drug Metadata
+      document.getElementById('detailDrugTitle').textContent = currentDrug.name;
+      document.getElementById('stockBadge').textContent = `Stock: ${currentDrug.stockConc} mg/mL`;
+      document.getElementById('precautionHeaderTitle').textContent = `ทริก & ข้อควรระวังเฉพาะของ ${currentDrug.shortName}`;
+      document.getElementById('detailStockText').textContent = currentDrug.stockInstruction;
+      document.getElementById('detailTrickText').textContent = currentDrug.trick;
+      document.getElementById('detailWarningText').textContent = currentDrug.warning;
+
+      // Flow Step 1 Texts
+      document.getElementById('flowStockLabel').textContent = `${currentDrug.stockConc} mg/mL`;
+      document.getElementById('flowStep1Desc').textContent = currentDrug.stockInstruction;
+
+      // Populate Preset Buttons
+      const presetWrap = document.getElementById('presetButtonsContainer');
+      presetWrap.innerHTML = currentDrug.presets.map((p, idx) => `
+        <div class="col-12 col-md-6">
+          <button type="button" class="preset-btn w-100 ${idx === 0 ? 'active' : ''}"
+                  onclick="applyPreset(${idx}, this)">
+            <i class="bi bi-check-circle-fill text-success me-1"></i> ${p.label}
+          </button>
+        </div>
+      `).join('');
+
+      // Set Default Values
+      document.getElementById('inputTargetConc').value = currentDrug.defaultTargetConc;
+      document.getElementById('inputTotalVol').value = currentDrug.defaultTotalVol;
+      document.getElementById('inputHepVol').value = currentDrug.defaultHepVol;
+
+      recalculate();
+      updatePriming();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopAudio();
+      document.getElementById('detailView').classList.add('d-none');
+      document.getElementById('masterView').classList.remove('d-none');
+      document.getElementById('navBackBtn').classList.add('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyPreset(idx, btnEl) {
+      if (!currentDrug) return;
+      const p = currentDrug.presets[idx];
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.getElementById('inputTargetConc').value = p.conc;
+      document.getElementById('inputTotalVol').value = p.total;
+      document.getElementById('inputHepVol').value = p.hep;
+      recalculate();
+    }
+
+    // =========================================================================
+    // 4. REAL-TIME CALCULATOR & 3D SYRINGE UPDATER
+    // =========================================================================
+    function recalculate() {
+      if (!currentDrug) return;
+      const targetConc = parseFloat(document.getElementById('inputTargetConc').value) || 0;
+      const totalVol = parseFloat(document.getElementById('inputTotalVol').value) || 5;
+      const hepVol = parseFloat(document.getElementById('inputHepVol').value) || 0;
+
+      const totalDrugMg = targetConc * totalVol;
+      const drugVol = totalDrugMg / currentDrug.stockConc;
+      const nssVol = totalVol - drugVol - hepVol;
+      const hepConc = totalVol > 0 ? (hepVol * 5000) / totalVol : 0;
+
+      // Update Summary Boxes
+      document.getElementById('resNssVol').textContent = Math.max(0, nssVol).toFixed(2);
+      document.getElementById('resDrugVol').textContent = drugVol.toFixed(2);
+      document.getElementById('resDrugMg').textContent = `mL (${totalDrugMg.toFixed(1)} mg)`;
+      document.getElementById('resHepVol').textContent = hepVol.toFixed(2);
+      document.getElementById('resHepConc').textContent = `mL (${Math.round(hepConc).toLocaleString()} u/mL)`;
+      document.getElementById('syringeTotalBadge').textContent = `รวม ${totalVol.toFixed(1)} mL`;
+
+      // Update Flow Step Labels
+      document.getElementById('flowNssLabel').textContent = `NSS ${Math.max(0, nssVol).toFixed(2)} mL`;
+      document.getElementById('flowDrugLabel').textContent = `ยา ${drugVol.toFixed(2)} mL`;
+      document.getElementById('flowHepLabel').textContent = `Heparin ${hepVol.toFixed(2)} mL`;
+
+      // Check Warnings / High Alert
+      const alertBox = document.getElementById('calcAlertBox');
+      let warnings = [];
+      if (nssVol < 0) {
+        warnings.push('ปริมาตรยาและ Heparin รวมกันเกินปริมาตรรวมที่กำหนด กรุณาเพิ่มปริมาตรรวม (Total Volume)');
+      }
+      if (targetConc > currentDrug.maxSafeConc) {
+        warnings.push(`HIGH ALERT: ความเข้มข้น ${targetConc} mg/mL สูงกว่าเกณฑ์มาตรฐานทั่วไปของ ${currentDrug.shortName} (ไม่เกิน ${currentDrug.maxSafeConc} mg/mL) กรุณาทวนสอบกับแพทย์/เภสัชกร`);
+      }
+      if (hepConc > currentDrug.maxSafeHepConc) {
+        warnings.push(`ระวังตกตะกอน: ความเข้มข้น Heparin สุดท้ายอยู่ที่ ${Math.round(hepConc).toLocaleString()} units/mL ซึ่งเกิน ${currentDrug.maxSafeHepConc.toLocaleString()} units/mL`);
+      }
+
+      if (warnings.length > 0) {
+        alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2"></i>` + warnings.join('<br>');
+        alertBox.classList.remove('d-none');
+      } else {
+        alertBox.classList.add('d-none');
+      }
+
+      // Update 3D Syringe SVG Proportions (Total Barrel Liquid Width = 430px starting at x=95)
+      const safeNss = Math.max(0, nssVol);
+      const sumVol = Math.max(0.1, safeNss + drugVol + hepVol);
+      const maxBarrelWidth = 430;
+
+      const wNss = (safeNss / sumVol) * maxBarrelWidth;
+      const wDrug = (drugVol / sumVol) * maxBarrelWidth;
+      const wHep = (hepVol / sumVol) * maxBarrelWidth;
+
+      const xNss = 95;
+      const xDrug = xNss + wNss;
+      const xHep = xDrug + wDrug;
+
+      document.getElementById('svgLayerNss').setAttribute('x', xNss);
+      document.getElementById('svgLayerNss').setAttribute('width', Math.max(0, wNss));
+
+      document.getElementById('svgLayerDrug').setAttribute('x', xDrug);
+      document.getElementById('svgLayerDrug').setAttribute('width', Math.max(0, wDrug));
+
+      document.getElementById('svgLayerHep').setAttribute('x', xHep);
+      document.getElementById('svgLayerHep').setAttribute('width', Math.max(0, wHep));
+
+      // Update SVG Labels
+      document.getElementById('svgLabelNss').textContent = `1. NSS ${safeNss.toFixed(2)} mL`;
+      document.getElementById('svgLabelDrug').textContent = `2. ยา ${drugVol.toFixed(2)} mL`;
+      document.getElementById('svgLabelHep').textContent = `3. Heparin ${hepVol.toFixed(2)} mL`;
+    }
+
+    function updatePriming() {
+      const art = parseFloat(document.getElementById('primeArt').value) || 0;
+      const ven = parseFloat(document.getElementById('primeVen').value) || 0;
+      const artDraw = art + 0.1;
+      const venDraw = ven + 0.1;
+      document.getElementById('outArtVol').textContent = `${artDraw.toFixed(1)} mL`;
+      document.getElementById('outVenVol').textContent = `${venDraw.toFixed(1)} mL`;
+      document.getElementById('outTotalPrime').textContent = `${(artDraw + venDraw).toFixed(1)} mL`;
+    }
+
+    // =========================================================================
+    // 5. SINGLE BIG AUDIO GUIDE BUTTON (SMOOTH THAI TTS + SYNC HIGHLIGHT)
+    // =========================================================================
+    function toggleAudioGuide() {
+      if (isSpeaking) {
+        stopAudio();
+      } else {
+        startAudioGuide();
+      }
+    }
+
+    function startAudioGuide() {
+      if (!currentDrug || !('speechSynthesis' in window)) {
+        return;
+      }
+      stopAudio();
+
+      const targetConc = parseFloat(document.getElementById('inputTargetConc').value) || 0;
+      const totalVol = parseFloat(document.getElementById('inputTotalVol').value) || 5;
+      const hepVol = parseFloat(document.getElementById('inputHepVol').value) || 0;
+      const totalDrugMg = targetConc * totalVol;
+      const drugVol = totalDrugMg / currentDrug.stockConc;
+      const nssVol = Math.max(0, totalVol - drugVol - hepVol);
+
+      const scriptSegments = [
+        {
+          step: 1,
+          layer: null,
+          text: `ขั้นตอนการเตรียมยา ${currentDrug.shortName} สำหรับล็อกสายเพิร์มแคท ปริมาตรรวม ${totalVol} ซีซี ความเข้มข้น ${targetConc} มิลลิกรัมต่อซีซี ขั้นที่ 1 เตรียมสต็อกยา โดย${currentDrug.stockInstruction}`
+        },
+        {
+          step: 2,
+          layer: 'svgLayerNss',
+          text: `ขั้นที่ 2 ดูดนอร์มัลซาไลน์ 0.9 เปอร์เซ็นต์ ปริมาตร ${nssVol.toFixed(2)} ซีซี เข้ากระบอกไซริงค์เป็นตัวแรกรองพื้น`
+        },
+        {
+          step: 3,
+          layer: 'svgLayerDrug',
+          text: `ขั้นที่ 3 ดูดยา ${currentDrug.shortName} ปริมาตร ${drugVol.toFixed(2)} ซีซี หรือ ${totalDrugMg.toFixed(1)} มิลลิกรัม ใส่ตามลงไปแล้วกลิ้งกระบอกยาเบาๆ ให้เจือจาง`
+        },
+        {
+          step: 4,
+          layer: 'svgLayerHep',
+          text: `ขั้นที่ 4 ดูดเฮพาริน ปริมาตร ${hepVol.toFixed(2)} ซีซี ปิดท้าย กลิ้งเบาๆ ห้ามเขย่าแรง และส่องไฟตรวจความใสก่อนฉีด ข้อควรระวังสำคัญ ${currentDrug.warning}`
+        }
+      ];
+
+      isSpeaking = true;
+      updateAudioBtnUI(true);
+
+      let currentIdx = 0;
+
+      function speakNextSegment() {
+        if (!isSpeaking || currentIdx >= scriptSegments.length) {
+          stopAudio();
+          return;
+        }
+
+        const seg = scriptSegments[currentIdx];
+        highlightStepAndLayer(seg.step, seg.layer);
+
+        const utterance = new SpeechSynthesisUtterance(seg.text);
+        utterance.lang = 'th-TH';
+        utterance.rate = 0.98;
+        utterance.pitch = 1.02;
+
+        const voices = window.speechSynthesis.getVoices();
+        const thVoice = voices.find(v => v.lang.includes('th'));
+        if (thVoice) utterance.voice = thVoice;
+
+        utterance.onend = () => {
+          currentIdx++;
+          if (isSpeaking && currentIdx < scriptSegments.length) {
+            speakNextSegment();
+          } else {
+            stopAudio();
+          }
+        };
+
+        utterance.onerror = () => {
+          stopAudio();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextSegment();
+    }
+
+    function stopAudio() {
+      isSpeaking = false;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateAudioBtnUI(false);
+      clearHighlights();
+    }
+
+    function updateAudioBtnUI(speaking) {
+      const btn = document.getElementById('singleAudioBtn');
+      const icon = document.getElementById('audioBtnIcon');
+      const txt = document.getElementById('audioBtnText');
+      if (speaking) {
+        btn.classList.add('speaking');
+        icon.className = 'bi bi-stop-circle-fill fs-3';
+        txt.textContent = 'กำลังอธิบาย... (กดปุ่มนี้เพื่อหยุดเสียง)';
+      } else {
+        btn.classList.remove('speaking');
+        icon.className = 'bi bi-volume-up-fill fs-3';
+        txt.textContent = 'กดฟังเสียงอธิบายวิธีผสมและข้อควรระวัง (ต่อเนื่อง)';
+      }
+    }
+
+    function highlightStepAndLayer(stepNum, layerId) {
+      clearHighlights();
+      const card = document.getElementById(`flowCard${stepNum}`);
+      if (card) card.classList.add('active-step');
+      if (layerId) {
+        const layerEl = document.getElementById(layerId);
+        if (layerEl) layerEl.classList.add('layer-highlight');
+      }
+    }
+
+    function clearHighlights() {
+      for (let i = 1; i <= 4; i++) {
+        const c = document.getElementById(`flowCard${i}`);
+        if (c) c.classList.remove('active-step');
+      }
+      ['svgLayerNss', 'svgLayerDrug', 'svgLayerHep'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('layer-highlight');
+      });
+    }
+
+    function updateChecklistBadge() {
+      const count = ['chk1', 'chk2', 'chk3', 'chk4', 'chk5']
+        .filter(id => document.getElementById(id).checked).length;
+      document.getElementById('chkCountBadge').textContent = `${count}/5`;
+    }
+
+    function resetChecklist() {
+      ['chk1', 'chk2', 'chk3', 'chk4', 'chk5'].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      updateChecklistBadge();
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMasterCards();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
